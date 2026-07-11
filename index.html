@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawSchedule — Köpek Eğitmenleri için Randevu & Paket Sistemi</title>
+  <meta name="description" content="Kağıttan ve Google Calendar'dan çık. Köpek eğitmenleri için randevu, paket faturalandırma, depozito ve otomatik hatırlatma — tek yerde." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <img src="favicon.svg" alt="PawSchedule" width="32" height="32" />
+      <span>PawSchedule</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#sorun">Sorun</a>
+      <a href="#waitlist" class="btn btn-ghost">Waitlist</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-inner">
+        <span class="badge">Köpek Eğitmenleri için · Erken Erişim</span>
+        <h1>Randevuları kağıttan çıkar,<br /><span class="accent">paketlerini otomatik sat.</span></h1>
+        <p class="sub">
+          Kağıt defterleri, Google Calendar ve Instagram DM kaosunu bırak. PawSchedule;
+          randevu, seans paketi faturalandırma, depozito/no-show koruması ve otomatik
+          hatırlatmayı tek bir yerde toplar.
+        </p>
+        <a href="#waitlist" class="btn btn-primary btn-lg">Erken Erişim Listesine Katıl</a>
+        <p class="micro">Şu ana kadar <strong id="counter">0</strong> eğitmen listede. Ücretsiz deneme, kredi kartı yok.</p>
+      </div>
+    </section>
+
+    <section id="sorun" class="problems">
+      <h2>Hâlâ böyle mi çalışıyorsun?</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="emoji">📓</div>
+          <h3>Kağıt defteri &amp; notlar</h3>
+          <p>Seans notlarını deftere mi yazıyorsun? Köpek profilleri dağınık, arama yok, kayboluyor.</p>
+        </div>
+        <div class="card">
+          <div class="emoji">📅</div>
+          <h3>Google Calendar yetersiz</h3>
+          <p>Takvim randevuyu tutar ama paket seanslarını, depozitoyu ve hatırlatmayı bilemez.</p>
+        </div>
+        <div class="card">
+          <div class="emoji">💬</div>
+          <h3>Instagram DM kaosu</h3>
+          <p>"Müsait misin?" mesajları içinde kaybol, no-show yiyorsun, depozito alamıyorsun.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="features">
+      <h2>PawSchedule ne yapar?</h2>
+      <div class="grid">
+        <div class="card feature">
+          <div class="emoji">🗓️</div>
+          <h3>Online randevu</h3>
+          <p>Müşterin 24/7 kendi randevusunu alsın. Senin müsait slotların otomatik güncellenir.</p>
+        </div>
+        <div class="card feature">
+          <div class="emoji">📦</div>
+          <h3>Paket faturalandırma</h3>
+          <p>6 ve 12 seanslık paketleri tanımla, otomatik tekrarlayan fatura. Gelirin düzenli olsun.</p>
+        </div>
+        <div class="card feature">
+          <div class="emoji">💳</div>
+          <h3>Depozito &amp; no-show koruması</h3>
+          <p>Randevu anında depozito al, gelmeyeni otomatik hatırlat. Boş seans = gelir kaybı olmasın.</p>
+        </div>
+        <div class="card feature">
+          <div class="emoji">🐕</div>
+          <h3>Köpek profilleri</h3>
+          <p>Her köpeğin ırkı, eğitim seviyesi, seans notları ve fotoğrafı tek profilde.</p>
+        </div>
+        <div class="card feature">
+          <div class="emoji">🔔</div>
+          <h3>Otomatik hatırlatma</h3>
+          <p>SMS/e-posta hatırlatma ile no-show'u düşür. Sen arama yapma, sistem yapsın.</p>
+        </div>
+        <div class="card feature">
+          <div class="emoji">📊</div>
+          <h3>Gelir panosu</h3>
+          <p>Aylık tekrarlayan gelirini, kalan paket seanslarını ve dolulukunu tek ekranda gör.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="cta">
+      <div class="cta-inner">
+        <h2>Erken erişim listesine katıl</h2>
+        <p>İlk 100 eğitmen <strong>önceki fiyat garantisi</strong> alır. Kredi kartı yok, spam yok.</p>
+        <form id="waitlist-form" action="https://formspree.io/f/meebyvve" method="POST">
+          <input type="hidden" name="_subject" value="PawSchedule waitlist" />
+          <input type="email" name="email" placeholder="E-posta adresin" required />
+          <button type="submit" class="btn btn-primary">Listeye Katıl</button>
+        </form>
+        <p id="form-status" class="status"></p>
+        <p class="micro">Bekleyen: sadece köpek eğitmenleri ve dog walker'lar. İlk sürümde öncelik senin.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <img src="favicon.svg" alt="PawSchedule" width="24" height="24" />
+      <span>PawSchedule</span>
+    </div>
+    <p>Köpek eğitmenleri için doğmuş randevu &amp; paket sistemi. · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
