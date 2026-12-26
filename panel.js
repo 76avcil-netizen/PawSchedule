@@ -1,3 +1,4 @@
+const cloud = document.body.dataset.cloud === "true";
 const get = (id) => document.getElementById(id);
 let binding = "",
   version = 0;
@@ -28,20 +29,23 @@ function startTimer(deadline) {
 async function api(path, method = "GET", body) {
   const stamp = version,
     started = Date.now();
-  const res = await fetch("/api/" + path, {
-    method,
-    mode: "same-origin",
-    credentials: "same-origin",
-    cache: "no-store",
-    redirect: "error",
-    headers: {
-      "X-Paw": "1",
-      "X-Paw-Binding": binding,
-      "Content-Type": "application/json",
+  const res = await fetch(
+    cloud ? "/api/paw?op=" + encodeURIComponent(path) : "/api/" + path,
+    {
+      method,
+      mode: "same-origin",
+      credentials: "same-origin",
+      cache: "no-store",
+      redirect: "error",
+      headers: {
+        "X-Paw": "1",
+        "X-Paw-Binding": binding,
+        "Content-Type": "application/json",
+      },
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify(body),
     },
-    signal: AbortSignal.timeout(15000),
-    body: JSON.stringify(body),
-  });
+  );
   if (!res.ok) throw res.status;
   const data = await res.json();
   if (stamp === version && path.startsWith("appointments")) {
@@ -150,28 +154,30 @@ function onForm(form, action) {
 }
 onForm(request, async (stamp) => {
   const email = get("address").value.trim();
-  notice.textContent = "Kod gönderiliyor…";
+  notice.textContent = cloud ? "Bağlantı gönderiliyor…" : "Kod gönderiliyor…";
   await api("code", "POST", { email });
   if (stamp !== version) return;
   get("recipient").textContent = email;
   request.hidden = true;
   verify.hidden = false;
   notice.textContent = "";
-  get("code").focus();
+  if (!cloud) get("code").focus();
 });
-onForm(verify, async (stamp) => {
-  notice.textContent = "Kod doğrulanıyor…";
-  await api("verify", "POST", { code: get("code").value });
-  if (stamp !== version) return;
-  channel?.postMessage("change");
-  await refresh();
-});
+if (!cloud)
+  onForm(verify, async (stamp) => {
+    notice.textContent = "Kod doğrulanıyor…";
+    await api("verify", "POST", { code: get("code").value });
+    if (stamp !== version) return;
+    channel?.postMessage("change");
+    await refresh();
+  });
 get("back").onclick = () => {
   verify.reset();
   verify.hidden = true;
   request.hidden = false;
-  notice.textContent =
-    "Yeni kod için son talepten sonra en az bir dakika bekle.";
+  notice.textContent = cloud
+    ? "Yeni bağlantı istemek için bir dakika bekle."
+    : "Yeni kod için son talepten sonra en az bir dakika bekle.";
 };
 get("logout").onclick = async () => {
   const stamp = version;
@@ -199,4 +205,28 @@ window.addEventListener("pagehide", reset);
 window.addEventListener("pageshow", (event) => {
   if (event.persisted && !get("offline")) refresh();
 });
-if (!get("offline")) refresh();
+async function start() {
+  if (get("offline")) return;
+  const query = new URLSearchParams(location.search);
+  if (
+    cloud &&
+    (query.has("code") ||
+      query.has("error") ||
+      location.hash.includes("error="))
+  ) {
+    history.replaceState(null, "", "/panel");
+    notice.textContent = "Bağlantı doğrulanıyor…";
+    try {
+      if (!query.has("code")) throw new Error();
+      await api("verify", "POST", { code: query.get("code") });
+      channel?.postMessage("change");
+    } catch {
+      signIn(
+        "Bağlantı geçersiz veya süresi dolmuş. Yeni bağlantıyı isteği yaptığın tarayıcıda aç.",
+      );
+      return;
+    }
+  }
+  await refresh();
+}
+start();
