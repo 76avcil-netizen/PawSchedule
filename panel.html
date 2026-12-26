@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Eğitmen paneli | PawSchedule</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/calendar.js"></script>
+    <script defer src="/panel.js"></script>
+  </head>
+  <body class="panel">
+    <header>
+      <a class="brand" href="/"
+        ><img src="/favicon.svg" width="38" height="38" alt="" />PawSchedule</a
+      >
+      <button id="logout" class="outline" hidden>Çıkış yap</button>
+    </header>
+    <main>
+      <section id="login" class="preview">
+        <img class="dog" src="/dog.svg" alt="" />
+        <div class="agenda">
+          <h1>Eğitmen girişi</h1>
+          <!-- availability -->
+          <form id="request" method="post" hidden>
+            <p>
+              Takvimine ulaşmak için e-postana tek kullanımlık bir kod
+              göndereceğiz. İlk girişte hesabın açılır.
+            </p>
+            <label
+              >E-posta adresin<input
+                id="address"
+                type="email"
+                placeholder="sen@ornek.com"
+                maxlength="254"
+                autocomplete="email"
+                required
+            /></label>
+            <button class="primary">Giriş kodu gönder</button>
+          </form>
+          <form id="verify" method="post" hidden>
+            <p>
+              <b id="recipient"></b> adresine gelen 8 haneli kodu bu sekmede
+              gir. Kod 10 dakika geçerli.
+            </p>
+            <label
+              >Giriş kodu<input
+                id="code"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{8}"
+                maxlength="8"
+                autocomplete="one-time-code"
+                required
+            /></label>
+            <button class="primary">Takvimimi aç</button>
+            <button id="back" type="button">
+              Yeni kod iste veya adresi değiştir
+            </button>
+          </form>
+          <small id="notice" role="status"></small>
+          <a href="/">Ana sayfaya dön</a>
+        </div>
+      </section>
+      <section id="private" hidden>
+        <h1>Takvimim</h1>
+        <p id="account"></p>
+        <p id="message" role="status"></p>
+        <!-- calendar -->
+      </section>
+    </main>
+    <!-- editor -->
+  </body>
+</html>

@@ -10,18 +10,8 @@
     />
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
+    <script defer src="calendar.js"></script>
     <script defer src="script.js"></script>
-    <noscript
-      ><style>
-        .preview,
-        nav a:first-child {
-          display: none;
-        }
-        .hero {
-          display: block;
-        }
-      </style></noscript
-    >
   </head>
   <body>
     <header>
@@ -62,6 +52,7 @@
             >Erken erişim açıldığında sana e-posta gönderelim.</small
           >
         </div>
+        <!-- calendar -->
         <div class="preview" id="takvim">
           <img class="dog" src="dog.svg" alt="" />
           <section class="agenda" aria-label="Örnek seans takvimi">
@@ -80,9 +71,12 @@
             <div id="week"></div>
             <div id="sessions"></div>
             <button id="add">＋ Seans ekle</button>
-            <small>Örnek veriler sayfa yenilendiğinde sıfırlanır.</small>
+            <small
+              >Demo yenilendiğinde sıfırlanır. Hayalî isimler kullan.</small
+            >
           </section>
         </div>
+        <!-- calendar -->
       </section>
       <section id="ozellikler">
         <h2>PawSchedule’da neler olacak?</h2>
@@ -133,14 +127,15 @@
         <details>
           <summary>Listeye katılınca hesap açılır mı?</summary>
           <p>
-            Hayır. E-posta adresin Formspree üzerinden erken erişim listesine
-            iletilir. Şifre veya kart bilgisi gerekmez.
+            Hayır. Listeye katılmak için verdiğin e-posta adresi Formspree
+            üzerinden erken erişim listesine iletilir. Şifre veya kart bilgisi
+            gerekmez.
           </p>
         </details>
         <details>
           <summary>Gerçek randevu alabilir miyim?</summary>
           <p>
-            Henüz değil. Takvim örnek kullanım içindir. Müşterilerine bildirim
+            Ana sayfadaki takvim örnek kullanım içindir. Müşterilerine bildirim
             gitmez ve ödeme alınmaz.
           </p>
         </details>
@@ -149,8 +144,9 @@
     <footer>
       <b>PawSchedule</b><a href="#waitlist">Erken erişime katıl ↑</a>
     </footer>
+    <!-- editor -->
     <dialog aria-labelledby="title">
-      <form id="editor">
+      <form id="editor" method="dialog" autocomplete="off">
         <h2 id="title">Seans ekle</h2>
         <p id="day"></p>
         <label
@@ -177,5 +173,6 @@
         </div>
       </form>
     </dialog>
+    <!-- editor -->
   </body>
 </html>

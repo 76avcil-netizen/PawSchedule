@@ -481,3 +481,66 @@ select {
     padding-inline: 8px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.panel main {
+  width: min(520px, 92%);
+  margin: 2vh auto 60px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.panel .preview {
+  margin: 0 auto;
+  text-align: left;
+}
+.panel h1 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+#login p {
+  margin: 16px 0;
+}
+#login .agenda {
+  padding: 38px clamp(18px, 5vw, 36px) 28px;
+}
+#login a,
+#back {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  padding: 8px;
+  margin: auto;
+}
+#notice:not(:empty),
+[role="alert"]:not(:empty),
+#message:not(:empty) {
+  padding: 12px 0;
+  color: #873708;
+  font-weight: 700;
+}
+.panel .primary {
+  background: var(--green);
+  color: white;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.panel .primary:hover {
+  background: #093d30;
+}
+#code {
+  letter-spacing: 0.3em;
+}
+#account {
+  padding-bottom: 18px;
+}
+@media (max-width: 365px) {
+  .panel header {
+    width: 96%;
+    gap: 3px;
+  }
+  .panel .brand {
+    font-size: 17px;
+  }
+}

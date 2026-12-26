@@ -36,3 +36,7 @@ Thumbs.db
 *.key
 *.p12
 *.pfx
+# Private application state
+.private/
+*.sqlite*
+*.db*
