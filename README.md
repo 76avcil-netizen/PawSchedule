@@ -1,5 +1,18 @@
 # PawSchedule · Eğitmen takvimi
 
+## Vercel üzerinde çalışan sürüm
+
+- [Ana sayfa](https://paw-schedule.vercel.app/) bir demodur. [Eğitmen paneli](https://paw-schedule.vercel.app/panel) kişisel takvimi açar.
+- Supabase Auth bir defalık bağlantı gönderir. Aynı cihazda ve aynı tarayıcı profilinde 10 dakika içinde açın. Varsayılan e-posta hizmeti yalnızca Supabase proje ekibi içindir. Dış eğitmenler için [özel SMTP](https://supabase.com/docs/guides/auth/auth-smtp) yapılandırın, gönderici alanını doğrulayın, gönderim sınırlarını gözden geçirin ve build.mjs içindeki pilot açıklamasını güncelleyin. Müşterileri proje yönetim ekibine eklemeyin.
+- Vercel, master dalından build.mjs ile sadece istemci dosyalarını dist klasörüne derler ve api/paw.js işlevini çalıştırır. Üretim ortamı SUPABASE_URL ve SUPABASE_PUBLISHABLE_KEY kullanır. Yönetici anahtarına gerek yoktur. Önizlemeler üretim veritabanına bağlanmaz.
+- Tarayıcıda doğrulama için PKCE ve HttpOnly, Secure, SameSite=Strict çerezleri kullanılır. Sunucu erişim belirtecini yenilemez. Panel 30 dakika hareketsizlikte veya belirteç süresi bitince yeniden giriş ister. Oturum için mutlak üst sınır 8 saattir.
+- supabase/migrations içindeki SQL, paw_appointments tablosunu ve paw_private şemasını oluşturur. Mevcut eski randevular otomatik taşınmaz. SQL yalnızca ilk kurulum içindir. Bu projede doğrudan SQL editörüyle uygulandı. CLI üzerinden yeni geçişleri göndermeden önce geçiş geçmişini doğrulayın. Erişim için aktif oturum, doğrulanmış kullanıcı ve kayıt sahipliği gerekir.
+- Canlı giriş alan adı değişirse api/paw.js, Supabase Site URL ve yönlendirme izin listesini birlikte güncelleyin. Özel verileri, anahtarları, çerezleri ve giriş URL'lerini günlüklere eklemeyin.
+- Yerel entegrasyon testi test/cloud.test.mjs yalnızca 127.0.0.1 üzerinde Supabase (57321) ve Mailpit (57324) ile çalışır. SQL geçişini yerel veritabanına uygulayın, e-posta doğrulamasını açın, yerel yayınlanabilir anahtarı LOCAL_PAW_KEY olarak ayarlayın ve npm test çalıştırın. Bu değişken olmadan bulut testi atlanır.
+
+## Ayrı yerel Node ve SQLite sürümü
+
+
 Bir köpek eğitmeni, sahibiyle telefonda anlaştığı Luna için salı saat 10.00'a temel itaat seansı ekler. Seansı düzenleyebilir veya silebilir. Başka bir eğitmen aynı saate kendi seansını koyabilir. İki hesap takvim paylaşmaz.
 
 - **Ana sayfa** bir demodur. Gerçek müşteri bilgisi girmeyin. Bekleme listesi e-postayı Formspree'ye gönderir. Bu işlem hesap açmaz.
@@ -17,7 +30,7 @@ npm start
 
 http://127.0.0.1:3210 adresinde demo açılır. E-posta ayarlanmamışsa /panel girişin kapalı olduğunu bildirir. Testler sahte bir posta kutusu ve geçici bellekte SQLite kullanır. Test kodları dışarı gönderilmez. index.html dosyasını tek başına açmak veya statik GitHub Pages yayını sadece demoyu çalıştırır.
 
-## Gerçek e-posta girişi
+## Bağımsız sunucuda Resend ile kod gönderimi
 
 Tek bir Node süreci, kalıcı özel disk ve aynı makinede HTTPS ters vekil sunucusu kullanın. Sunucu ortamında şu değerleri tanımlayın. Gizli değerleri istemciye, Git'e veya ekran görüntülerine koymayın.
 
